@@ -1,3 +1,5 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     alias(libs.plugins.jetbrains.kotlin.android)
@@ -22,7 +24,7 @@ android {
         versionName = "1.0.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
-        buildConfigField("String", "APPLIVERY_APP_TOKEN", "\"aSit8GaQHxa_sXkg-dR7IvRf\"")
+        buildConfigField("String", "APPLIVERY_APP_TOKEN", "\"${appliveryAppToken()}\"")
     }
 
     buildTypes {
@@ -78,4 +80,24 @@ dependencies {
     androidTestImplementation(libs.androidx.compose.ui.test.junit4)
     debugImplementation(libs.androidx.compose.ui.tooling)
     debugImplementation(libs.androidx.compose.ui.test.manifest)
+}
+
+/**
+ * Reads the Applivery app token from `local.properties` (not versioned) or from the
+ * `APPLIVERY_APP_TOKEN` environment variable (CI). Never hardcode it in this file.
+ */
+fun appliveryAppToken(): String {
+    val localProperties = Properties().apply {
+        val file = rootProject.file("local.properties")
+        if (file.exists()) file.inputStream().use { load(it) }
+    }
+    val token = localProperties.getProperty("applivery.appToken")
+        ?: System.getenv("APPLIVERY_APP_TOKEN")
+    if (token.isNullOrBlank()) {
+        logger.warn(
+            "Applivery app token not found: add `applivery.appToken=<YOUR_APP_TOKEN>` to " +
+                "local.properties or set the APPLIVERY_APP_TOKEN environment variable to run the sample app."
+        )
+    }
+    return token.orEmpty()
 }
