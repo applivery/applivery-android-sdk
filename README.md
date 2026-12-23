@@ -294,6 +294,15 @@ strings:
 For a complete implementation example,
 check [our sample app](https://github.com/applivery/applivery-android-sdk/tree/master/sample).
 
+To run it, add your APP TOKEN to the `local.properties` file in the project root (this file is
+not versioned, so the token never ends up in the repository):
+
+```properties
+applivery.appToken=YOUR_APP_TOKEN
+```
+
+Alternatively, you can provide it through the `APPLIVERY_APP_TOKEN` environment variable.
+
 ### Troubleshooting
 
 If you encounter issues implementing the SDK:
