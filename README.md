@@ -250,6 +250,8 @@ Track users in the Applivery platform:
 
 ```kotlin
 // Associate a user with the current app session
+// A valid email is required: otherwise it fails without calling the API
+// Call it only when the user changes, not on every app start
 Applivery.getInstance().bindUser(email, firstName, lastName, tags)
 
 // Remove user association

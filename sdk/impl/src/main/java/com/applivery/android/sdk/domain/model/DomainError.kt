@@ -11,6 +11,7 @@ internal class InternalError(message: String? = null) : DomainError(message)
 internal class FileWriteError(message: String? = null) : DomainError(message)
 
 internal class NoVersionToUpdateError : DomainError()
+internal class InvalidEmailError : DomainError("A valid email is required to bind a user")
 
 internal sealed class AppUpdateError(message: String? = null) : DomainError(message) {
     class DownloadBuild(message: String?) : AppUpdateError(message)
