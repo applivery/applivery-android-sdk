@@ -17,11 +17,9 @@ internal class BindUser(
     private val repository: AppliveryRepository
 ) : BindUserUseCase {
 
-    override suspend fun invoke(bindUser: BindUser): Either<DomainError, Unit> {
-        return either {
-            ensure(bindUser.email.isValidEmail()) { InvalidEmailError() }
-            repository.bindUser(bindUser).bind()
-        }
+    override suspend fun invoke(bindUser: BindUser): Either<DomainError, Unit> = either {
+        ensure(bindUser.email.isValidEmail()) { InvalidEmailError() }
+        repository.bindUser(bindUser).bind()
     }
 
     private fun String.isValidEmail(): Boolean = EmailRegex.matches(trim())
